@@ -19,6 +19,16 @@ docker run -d --name libraryhub-app --network libraryhub-net -p 8000:8000 librar
 
 The first start takes about a minute: the app waits for MySQL, runs the migrations and seeds demo data.
 
+## Run with Docker Compose
+
+```bash
+docker compose up -d --build
+```
+
+This starts the app and MySQL together, and the app waits until the database is healthy. Stop it with `docker compose down`. Add `-v` to delete the database volume as well.
+
+Use either the `docker run` commands above or Compose, not both at once, because both publish port 8000.
+
 ## Stop and Clean Up
 
 ```bash
