@@ -1,3 +1,50 @@
 # LibraryHub
 
-LibraryHub is a library management web app built with Laravel and MySQL. Members browse the catalog and borrow books, and admins manage books, categories and loans.
+LibraryHub is a library management web app built with Laravel and MySQL. Members browse the catalog and borrow books (up to 3 at a time, 14 days each). Admins manage books, categories and loans.
+
+## Tech Stack
+
+Laravel, PHP 8.3, MySQL 8, Tailwind CSS (Vite), Docker
+
+## Build and Run with Docker
+
+Requirement: Docker Desktop.
+
+```bash
+docker build -t libraryhub .
+docker network create libraryhub-net
+docker run -d --name libraryhub-db --network libraryhub-net --network-alias db -e MYSQL_DATABASE=libraryhub -e MYSQL_USER=libraryhub -e MYSQL_PASSWORD=secret -e MYSQL_ROOT_PASSWORD=rootsecret -v libraryhub-db-data:/var/lib/mysql mysql:8.0
+docker run -d --name libraryhub-app --network libraryhub-net -p 8000:8000 libraryhub
+```
+
+The first start takes about a minute: the app waits for MySQL, runs the migrations and seeds demo data.
+
+## Stop and Clean Up
+
+```bash
+docker stop libraryhub-app libraryhub-db
+docker rm libraryhub-app libraryhub-db
+docker network rm libraryhub-net
+docker volume rm libraryhub-db-data
+```
+
+The last command deletes the database data.
+
+## Configuration
+
+- App port: 8000. To use another host port, change the left side of `-p`, for example `-p 9000:8000`.
+- Database settings are in `.env.example` (host `db`) and must match the MySQL container variables above.
+- The container creates its own `.env` and app key on first start, so no manual setup is needed.
+
+## How to Test
+
+Open http://localhost:8000 and log in with one of the demo accounts:
+
+- Member: `member@libraryhub.test` / `password`
+- Admin: `admin@libraryhub.test` / `password`
+
+As the member, open Books, borrow a book, then return it from My Loans. As the admin, open Manage to add books and categories and to see all loans.
+
+## Attribution
+
+My own project, built on the Laravel framework (MIT license).
