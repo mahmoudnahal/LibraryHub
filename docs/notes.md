@@ -7,3 +7,15 @@ The first `docker build` failed after about ten minutes. The `npm ci` step in th
 ## Most important Git/GitHub lesson
 
 Check what goes into the repository before the first push. I ran `git ls-files` to confirm that `.env`, `vendor` and `node_modules` were not tracked, because secrets and downloaded dependencies should never be pushed to GitHub.
+
+## Assignment 3: VPS Deployment
+
+**Provider:** iximiuz Labs, Ubuntu 26.04 playground (temporary VPS, 4 CPU, 10 GiB RAM, 80 GiB disk)
+
+### Challenges and Solutions
+
+1. **Docker was not installed.** Git was available, but `docker` returned "command not found". I installed it with the official script: `curl -fsSL https://get.docker.com | sudo sh`.
+2. **Running Docker without sudo.** I added my user to the `docker` group, but `newgrp` was not available, so I reloaded the session with `exec sudo su - $USER`.
+3. **Exposing the app.** I exposed port 8000 as public, with the backend HTTPS option off because the container serves plain HTTP.
+4. **Page loaded without styling.** The public URL uses HTTPS, but Laravel generated `http://` asset links. I fixed it with `URL::forceScheme("https")` in `AppServiceProvider` and rebuilt with `docker compose up -d --build`.
+5. **Temporary server.** The session has a time limit, so the production URL works only while it is running.

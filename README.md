@@ -3,12 +3,6 @@
 ![Docker Build](https://github.com/mahmoudnahal/LibraryHub/actions/workflows/docker.yml/badge.svg)
 LibraryHub is a library management web app built with Laravel and MySQL. Members browse the catalog and borrow books (up to 3 at a time, 14 days each). Admins manage books, categories and loans.
 
-## Production URL
-
-https://6b1426725e85e29f69279b39-e340d5.node-eu-d241.iximiuz.com
-
-> Hosted on a temporary iximiuz Labs VPS (Ubuntu 26.04), so the link works only while the session is running.
-
 ## Tech Stack
 
 Laravel, PHP 8.3, MySQL 8, Tailwind CSS (Vite), Docker
@@ -65,3 +59,43 @@ As the member, open Books, borrow a book, then return it from My Loans. As the a
 ## Attribution
 
 My own project, built on the Laravel framework (MIT license).
+
+## Production URL
+
+https://6b1426725e85e29f69279b39-e340d5.node-eu-d241.iximiuz.com
+
+> Hosted on a temporary iximiuz Labs VPS (Ubuntu 26.04), so the link works only while the session is running.
+
+## Deploy on a VPS (Ubuntu)
+
+1. Check Git, and install it if missing:
+
+```bash
+git --version || (sudo apt update && sudo apt install -y git)
+```
+
+2. Install Docker and allow your user to run it:
+
+```bash
+curl -fsSL https://get.docker.com | sudo sh
+sudo usermod -aG docker $USER
+exec sudo su - $USER
+```
+
+3. Clone the repository:
+
+```bash
+git clone https://github.com/mahmoudnahal/LibraryHub.git
+cd LibraryHub
+```
+
+4. Build and run the containers:
+
+```bash
+docker compose up -d --build
+docker compose ps
+```
+
+5. Expose port `8000` (on iximiuz Labs: Expose HTTP(S) Ports, Public on, HTTPS off) and open the generated URL.
+
+> The app forces HTTPS links for production, so styling will not load over plain `http://`.
