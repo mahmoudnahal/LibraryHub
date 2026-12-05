@@ -3,6 +3,12 @@
 ![Docker Build](https://github.com/mahmoudnahal/LibraryHub/actions/workflows/docker.yml/badge.svg)
 LibraryHub is a library management web app built with Laravel and MySQL. Members browse the catalog and borrow books (up to 3 at a time, 14 days each). Admins manage books, categories and loans.
 
+## Production URL
+
+https://6b1426725e85e29f69279b39-e340d5.node-eu-d241.iximiuz.com
+
+> Hosted on a temporary iximiuz Labs VPS (Ubuntu 26.04), so the link works only while the session is running.
+
 ## Tech Stack
 
 Laravel, PHP 8.3, MySQL 8, Tailwind CSS (Vite), Docker
